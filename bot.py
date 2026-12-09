@@ -105,7 +105,12 @@ async def main():
                         text="Unstable SMP Upload Notifications"
                     )
 
-                    await channel.send(embed=embed)
+                    role_id = os.environ.get("UPLOADS_ROLE_ID")
+await channel.send(
+    content=f"<@&{role_id}>" if role_id else None,
+    embed=embed,
+    allowed_mentions=discord.AllowedMentions(roles=True)
+)
 
                 state[creator] = newest_id
 
